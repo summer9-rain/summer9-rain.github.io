@@ -3,46 +3,918 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>栅格布局</title>
+    <title>个人简历 - 大连海洋大学大数据专业</title>
     <style>
-        .item1 {grid-area: a; background-color: #eacc78;}
-        .item2 {grid-area: b; background-color: #a9ebb0;}
-        .item3 {grid-area: c; background-color: #00bef8;}
-        .item4 {grid-area: d; background-color: #d3ec46;}
-        .item5 {grid-area: e; background-color: #76a091;}
-        .item6 {grid-area: f; background-color: #bcd87a; color: white;}
-        .item7 {grid-area: g; background-color: #00bef8;}
-        .item8 {grid-area: h; background-color: #d3f27e;}
-        .item9 {grid-area: i; background-color: #f0b95b;}
-        .grid-container {
-            display: grid;
-            grid-template-areas:
-                'a a a b'
-                'c d e f'
-                'g h i f';
-            grid-gap: 5px; /* 网格项之间的间距为 5px */
-            padding: 10px; /* 容器内边距为 10px */
-            grid-template-columns: 1fr 1fr 1fr 2fr;
-            grid-template-rows: 40vh 200px 200px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
         }
-        /* 可选：给网格项加内边距，让文字显示更美观 */
-        .grid-container > div {
+        /* 主题色调整为更柔和的粉绿调（适合女生） */
+        :root {
+            --light-green: #f0f9f0;
+            --green: #b2e0b2;
+            --deep-green: #7ccc7c;
+            --light-yellow: #fff8e8;
+            --yellow: #ffe8cc;
+            --pink: #f8e0e6;
+            --text-color: #2e7d32;
+            --title-color: #1b5e20;
+            --star-color: #fff;
+            --star-glow: rgba(255, 182, 193, 0.7);
+            --accent-color: #66bb6a;
+        }
+        body {
+            background-color: var(--light-green);
+            color: var(--text-color);
+            line-height: 1.6; /* 减小行高 */
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* 流动星星背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: var(--star-color);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px 2px var(--star-glow);
+            animation: starFlow linear infinite;
+        }
+        @keyframes starFlow {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 网格布局容器 - 调整侧边栏宽度 */
+        .resume-container {
+            display: grid;
+            grid-template-columns: 300px 1fr; /* 缩窄侧边栏 */
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+            max-width: 1300px;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(102, 187, 106, 0.15);
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        /* 头部区域 */
+        .header {
+            grid-area: header;
+            background: linear-gradient(135deg, var(--green), var(--light-yellow), var(--pink));
+            color: var(--title-color);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%237ccc7c' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+            animation: float 20s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(80px, -80px) rotate(360deg); }
+        }
+        .header h1 {
+            font-size: 2.6rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+            animation: fadeInUp 1s ease forwards;
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* 侧边栏 - 重新布局，缩短长度 */
+        .sidebar {
+            grid-area: sidebar;
+            background: linear-gradient(to bottom, var(--light-yellow), var(--pink));
+            padding: 25px;
+            border-right: 3px solid var(--green);
+            animation: slideInLeft 1s ease forwards;
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* 减小模块间距 */
+        }
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .sidebar .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--green);
+            box-shadow: 0 0 15px var(--yellow);
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+        .sidebar .avatar:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        .sidebar .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* 侧边栏模块样式优化 */
+        .sidebar-module {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .sidebar h2 {
+            color: var(--title-color);
+            border-bottom: 2px solid var(--deep-green);
+            padding-bottom: 8px;
+            margin: 0 0 12px 0; /* 减小上下间距 */
+            font-size: 1.2rem;
+            position: relative;
+            cursor: pointer;
+        }
+        .sidebar h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--title-color);
+            transition: width 0.3s ease;
+        }
+        .sidebar h2:hover::after {
+            width: 80%;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+        .sidebar li {
+            margin: 8px 0; /* 大幅减小列表项间距 */
+            font-size: 0.95rem; /* 减小字体 */
+            position: relative;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .sidebar li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--deep-green);
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+        }
+        .sidebar li:hover {
+            transform: translateX(5px);
+            color: var(--title-color);
+        }
+        .sidebar li:hover::before {
+            transform: scale(1.3);
+            color: #ff69b4;
+        }
+        /* 技能评分条 - 简化 */
+        .skill-rating {
+            margin-top: 5px;
+            width: 100%;
+            height: 6px;
+            background: #f1f1f1;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--deep-green), #ffb6c1);
+            border-radius: 3px;
+            transition: width 1s ease;
+            width: 0;
+        }
+        /* 主内容区 - 优化布局 */
+        .main {
+            grid-area: main;
+            padding: 30px;
+            background: var(--light-green);
+            animation: slideInRight 1s ease forwards;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(48%, 1fr));
+            gap: 20px;
+            align-content: start;
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .main section {
+            background: #fff;
             padding: 20px;
-            font-size: 16px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(165, 214, 167, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .main section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(165, 214, 167, 0.2);
+        }
+        .main h2 {
+            color: var(--title-color);
+            border-left: 5px solid var(--deep-green);
+            padding-left: 15px;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .main h2::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 6px solid var(--title-color);
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .main h2:hover::after {
+            opacity: 1;
+        }
+        .main h2 span {
+            margin-left: 8px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        /* 竞赛奖项模块 */
+        .award-item {
+            background: var(--light-yellow);
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--deep-green);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .award-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 224, 178, 0.3);
+        }
+        .award-item h3 {
+            color: var(--title-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        .award-item h3::before {
+            content: '🏆';
+            margin-right: 8px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .time {
+            color: #43a047;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .time::before {
+            content: '📅';
+            margin-right: 6px;
+        }
+        /* 通用卡片样式 */
+        .skill-item, .edu-item, .exp-item, .cert-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px solid var(--green);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-item:hover, .edu-item:hover, .exp-item:hover, .cert-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(165, 214, 167, 0.2);
+        }
+        /* 交互按钮 */
+        .toggle-btn {
+            display: block;
+            margin: 15px auto 0;
+            padding: 10px 20px;
+            background: var(--deep-green);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 3px 8px rgba(102, 187, 106, 0.2);
+        }
+        .toggle-btn:hover {
+            background: var(--title-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(27, 94, 32, 0.3);
+        }
+        /* 标签样式 */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--light-green);
+            color: var(--title-color);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 3px 6px 3px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tag:hover {
+            background: var(--deep-green);
+            color: white;
+            transform: scale(1.05);
+        }
+        /* 可展开内容 */
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 10px;
+            padding-top: 0;
+            border-top: 0;
+            font-size: 0.9rem;
+        }
+        .expandable:hover .expand-content {
+            max-height: 400px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--green);
+        }
+        /* 数字统计卡片 */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            width: 100px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: scale(1.08);
+            background: var(--light-yellow);
+            box-shadow: 0 4px 10px rgba(255, 224, 178, 0.3);
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--deep-green);
+            margin-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover .stat-number {
+            color: #ff69b4;
+            transform: rotateY(360deg);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        /* 页脚 */
+        .footer {
+            grid-area: footer;
+            background: linear-gradient(135deg, var(--light-yellow), var(--green), var(--pink));
+            color: var(--title-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 1rem;
+            animation: fadeIn 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+                margin: 10px;
+            }
+            .main {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 3px solid var(--green);
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .stat-card {
+                width: 80px;
+            }
+        }
+        /* 隐藏类 */
+        .hidden {
+            display: none;
         }
     </style>
 </head>
 <body>
-    <div class="grid-container">
-        <div class="item1">学校要闻</div>
-        <div class="item2">快速链接</div>
-        <div class="item3">通知公告</div>
-        <div class="item4">科学研究</div>
-        <div class="item5">综合新闻</div>
-        <div class="item6">专题网站</div>
-        <div class="item7">科学研究</div>
-        <div class="item8">综合新闻</div>
-        <div class="item9">专题网站</div>
+    <!-- 流动星星背景 -->
+    <div class="stars" id="stars"></div>
+
+    <div class="resume-container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>豆包</h1>
+            <p>大连海洋大学 | 大数据专业 | 大一</p>
+            
+            <!-- 数字统计卡片 -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">竞赛获奖</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">核心技能</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">项目经验</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3.8</div>
+                    <div class="stat-label">专业GPA</div>
+                </div>
+            </div>
+            
+            <button class="toggle-btn" id="toggleCard">展开/收起竞赛详情</button>
+        </header>
+
+        <!-- 侧边栏（重新布局，缩短长度） -->
+        <aside class="sidebar">
+            <div class="avatar" onclick="alert('豆包 | 大连海洋大学大数据专业大一学生\n热爱数据科学与海洋大数据研究！')">
+    <img src="照片.jpg" alt="个人头像">
+</div>
+            
+            <!-- 基本信息模块 -->
+            <div class="sidebar-module">
+                <h2 onclick="this.nextElementSibling.classList.toggle('hidden')">基本信息</h2>
+                <ul>
+                    <li>性别：女</li>
+                    <li>年龄：19</li>
+                    <li>电话：13800138000</li>
+                    <li>邮箱：doubao@dlou.edu.cn</li>
+                    <li>地址：辽宁·大连</li>
+                    <li>入学时间：2024.09</li>
+                </ul>
+            </div>
+            
+            <!-- 专业技能模块 -->
+            <div class="sidebar-module">
+                <h2 onclick="this.nextElementSibling.classList.toggle('hidden')">专业技能</h2>
+                <ul>
+                    <li>Python 数据处理
+                        <div class="skill-rating"><div class="skill-progress" style="--progress-width: 85%"></div></div>
+                    </li>
+                    <li>SQL 数据库
+                        <div class="skill-rating"><div class="skill-progress" style="--progress-width: 80%"></div></div>
+                    </li>
+                    <li>数据可视化
+                        <div class="skill-rating"><div class="skill-progress" style="--progress-width: 90%"></div></div>
+                    </li>
+                    <li>HTML/CSS 制作
+                        <div class="skill-rating"><div class="skill-progress" style="--progress-width: 75%"></div></div>
+                    </li>
+                    <li>Excel 高级统计
+                        <div class="skill-rating"><div class="skill-progress" style="--progress-width: 88%"></div></div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- 兴趣爱好模块 -->
+            <div class="sidebar-module">
+                <h2 onclick="this.nextElementSibling.classList.toggle('hidden')">兴趣爱好</h2>
+                <ul>
+                    <li>数据挖掘与算法研究</li>
+                    <li>开源项目贡献</li>
+                    <li>技术博客写作</li>
+                    <li>羽毛球运动</li>
+                    <li>科幻电影鉴赏</li>
+                    <li>海洋大数据研究</li>
+                </ul>
+            </div>
+            
+            <!-- 自我评价模块 -->
+            <div class="sidebar-module">
+                <h2 onclick="this.nextElementSibling.classList.toggle('hidden')">自我评价</h2>
+                <ul>
+                    <li>对大数据领域充满热情</li>
+                    <li>具备较强的自学能力</li>
+                    <li>良好的团队协作精神</li>
+                    <li>乐于接受挑战，抗压能力强</li>
+                    <li>注重细节，代码规范</li>
+                </ul>
+            </div>
+            
+            <!-- 联系方式模块 -->
+            <div class="sidebar-module">
+                <h2>联系方式</h2>
+                <ul>
+                    <li>GitHub：doubao-data</li>
+                    <li>CSDN：doubao_bigdata</li>
+                    <li>微信：doubao_2024</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 主内容（优化布局） -->
+        <main class="main">
+            <!-- 竞赛奖项 -->
+            <section class="awards expandable" id="awardSection">
+                <h2>竞赛获奖 <span>点击查看详情</span></h2>
+                <div class="award-item">
+                    <h3>全国大学生数学建模竞赛 省级二等奖</h3>
+                    <p class="time">2025.05</p>
+                    <p>使用Python对海洋环境监测数据清洗建模，获省级二等奖。</p>
+                    <div class="expand-content">
+                        <p><strong>技术亮点：</strong> Pandas数据清洗，Scikit-learn回归模型</p>
+                        <div>
+                            <span class="tag">Python</span>
+                            <span class="tag">数据建模</span>
+                            <span class="tag">海洋环境</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="award-item">
+                    <h3>辽宁省大学生大数据竞赛 一等奖</h3>
+                    <p class="time">2024.11</p>
+                    <p>海洋渔业大数据分析，Hadoop分布式处理，获省级一等奖。</p>
+                    <div class="expand-content">
+                        <p><strong>技术亮点：</strong> Hadoop分布式计算，ECharts可视化</p>
+                        <div>
+                            <span class="tag">Hadoop</span>
+                            <span class="tag">大数据分析</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="award-item">
+                    <h3>大连海洋大学“海大杯”编程竞赛 三等奖</h3>
+                    <p class="time">2024.06</p>
+                    <p>大数据排序算法优化，Python实现快速排序改进版本。</p>
+                    <div class="expand-content">
+                        <p><strong>技术亮点：</strong> 算法优化，多线程并行计算</p>
+                        <div>
+                            <span class="tag">算法优化</span>
+                            <span class="tag">Python</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教育背景 -->
+            <section class="education expandable">
+                <h2>教育背景 <span>点击查看详情</span></h2>
+                <div class="edu-item">
+                    <h3>大连海洋大学 - 数据科学与大数据技术</h3>
+                    <p class="time">2024.09 - 2028.06（在读）</p>
+                    <p>主修：Python、大数据导论、数据库原理；GPA：3.8/4.0，前10%。</p>
+                    <div class="expand-content">
+                        <p><strong>核心课程成绩：</strong> Python(95)、大数据导论(92)、数据库(90)</p>
+                        <p><strong>学业荣誉：</strong> 优秀新生奖学金、校级三好学生</p>
+                        <div>
+                            <span class="tag">大数据</span>
+                            <span class="tag">优秀成绩</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <h3>大连海洋大学大数据创新实验室</h3>
+                    <p class="time">2024.10 - 至今</p>
+                    <p>参与海洋大数据相关科研项目，跟随导师进行数据挖掘研究。</p>
+                </div>
+            </section>
+
+            <!-- 项目实践 -->
+            <section class="skills expandable">
+                <h2>项目实践 <span>点击查看详情</span></h2>
+                <div class="skill-item">
+                    <h3>校园消费大数据分析系统</h3>
+                    <p class="time">2024.09 - 2024.12</p>
+                    <p>校园一卡通消费数据分析，可视化消费趋势，提供运营建议。</p>
+                    <div class="expand-content">
+                        <p><strong>技术栈：</strong> Python、Pandas、Matplotlib、SQLite</p>
+                        <p><strong>成果：</strong> 分析报告被学校采纳，优化食堂布局</p>
+                        <div>
+                            <span class="tag">数据清洗</span>
+                            <span class="tag">可视化</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h3>海洋垃圾监测数据分析</h3>
+                    <p class="time">2025.03 - 至今</p>
+                    <p>海洋垃圾监测数据预处理和可视化，助力海洋环境保护研究。</p>
+                    <div class="expand-content">
+                        <p><strong>技术栈：</strong> Python、SQLite、Seaborn、地理信息可视化</p>
+                        <p><strong>进展：</strong> 已完成数据预处理，开发可视化大屏</p>
+                        <div>
+                            <span class="tag">海洋环保</span>
+                            <span class="tag">科研项目</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 实习经历 -->
+            <section class="experience expandable">
+                <h2>实习经历 <span>点击查看详情</span></h2>
+                <div class="exp-item">
+                    <h3>大连海洋大学信息中心 数据助理（实习）</h3>
+                    <p class="time">2025.01 - 2025.02</p>
+                    <p>协助处理教学管理数据，制作数据可视化报表。</p>
+                    <div class="expand-content">
+                        <p><strong>主要职责：</strong></p>
+                        <ul>
+                            <li>使用Excel和Python处理学生成绩数据</li>
+                            <li>制作教学质量分析可视化报表</li>
+                            <li>协助维护学校数据仓库</li>
+                        </ul>
+                        <div>
+                            <span class="tag">数据助理</span>
+                            <span class="tag">实习</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 证书荣誉 -->
+            <section class="certificates expandable">
+                <h2>证书荣誉 <span>点击查看详情</span></h2>
+                <div class="cert-item">
+                    <h3>技能证书</h3>
+                    <p class="time">2024 - 2025</p>
+                    <ul>
+                        <li>Python编程等级考试（三级）- 优秀</li>
+                        <li>全国计算机二级（Python）- 优秀</li>
+                        <li>阿里云ACA大数据认证</li>
+                    </ul>
+                </div>
+                <div class="cert-item">
+                    <h3>校级荣誉</h3>
+                    <p class="time">2024 - 2025</p>
+                    <ul>
+                        <li>优秀新生奖学金</li>
+                        <li>校级三好学生</li>
+                        <li>优秀团员</li>
+                        <li>大数据创新竞赛一等奖</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 职业规划 -->
+            <section class="career expandable">
+                <h2>职业规划 <span>点击查看详情</span></h2>
+                <div class="skill-item">
+                    <h3>短期规划（1-2年）</h3>
+                    <p>夯实大数据基础，参与实际项目，考取专业证书。</p>
+                    <div class="expand-content">
+                        <ul>
+                            <li>深入学习Python数据分析栈</li>
+                            <li>掌握Hadoop/Spark大数据框架</li>
+                            <li>考取CDA数据分析师（LEVEL 1）</li>
+                            <li>参与2-3个实际大数据项目</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h3>长期规划（3-5年）</h3>
+                    <p>成为海洋大数据领域专业人才，贡献海洋经济发展。</p>
+                    <div class="expand-content">
+                        <ul>
+                            <li>专注海洋大数据分析与应用</li>
+                            <li>掌握机器学习在海洋数据的应用</li>
+                            <li>参与国家级海洋大数据科研项目</li>
+                            <li>成为海洋大数据领域的专业人才</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2025 豆包的个人简历 | 大连海洋大学大数据专业 | 持续学习，不断进步</p>
+        </footer>
     </div>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 生成流动星星
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 80;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // 随机大小（1-4px）
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机透明度（0.3-0.9）
+                star.style.opacity = Math.random() * 0.6 + 0.3;
+                
+                // 随机动画时长（8-35秒）
+                const duration = Math.random() * 27 + 8;
+                star.style.animationDuration = `${duration}s`;
+                
+                // 随机延迟
+                star.style.animationDelay = `${Math.random() * 15}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 竞赛详情展开/收起交互
+        const toggleBtn = document.getElementById('toggleCard');
+        const awardSection = document.getElementById('awardSection');
+        let isShow = true;
+
+        toggleBtn.addEventListener('click', () => {
+            if (isShow) {
+                awardSection.style.opacity = '0';
+                awardSection.style.transform = 'translateY(20px) scale(0.98)';
+                setTimeout(() => {
+                    awardSection.style.display = 'none';
+                }, 300);
+                toggleBtn.textContent = '展开竞赛详情';
+                isShow = false;
+            } else {
+                awardSection.style.display = 'block';
+                setTimeout(() => {
+                    awardSection.style.opacity = '1';
+                    awardSection.style.transform = 'translateY(0) scale(1)';
+                }, 10);
+                toggleBtn.textContent = '收起竞赛详情';
+                isShow = true;
+            }
+        });
+
+        // 页面加载完成后执行
+        window.onload = () => {
+            createStars();
+            
+            // 给所有板块添加渐入动画
+            const sections = document.querySelectorAll('.main section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 300 + index * 200);
+            });
+            
+            // 技能评分条初始化动画
+            setTimeout(() => {
+                document.querySelectorAll('.skill-progress').forEach(progress => {
+                    progress.style.width = progress.style.getPropertyValue('--progress-width');
+                });
+            }, 1500);
+        };
+        
+        // 点击标签动画效果
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2) rotate(5deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.1) rotate(0)';
+                }, 200);
+                
+                alert(`标签：${this.textContent}\n相关技能/经验详情可查看对应板块`);
+            });
+        });
+        
+        // 数字统计卡片点击效果
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2) rotateY(360deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.1) rotateY(0)';
+                }, 500);
+            });
+        });
+        
+        // 侧边栏列表项点击效果
+        document.querySelectorAll('.sidebar li').forEach(item => {
+            item.addEventListener('click', function() {
+                // 添加点击动画
+                this.style.transform = 'translateX(10px) scale(1.05)';
+                setTimeout(() => {
+                    this.style.transform = 'translateX(8px) scale(1)';
+                }, 200);
+                
+                // 简单提示
+                if (this.textContent.includes('Python')) {
+                    alert('Python是我最擅长的编程语言，熟练掌握数据分析相关库！');
+                } else if (this.textContent.includes('兴趣')) {
+                    alert('我热爱' + this.textContent + '，这是我持续学习的动力！');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
